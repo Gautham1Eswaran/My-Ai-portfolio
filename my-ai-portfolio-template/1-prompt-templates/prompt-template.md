@@ -29,6 +29,9 @@ AUDIENCE: Class 8th Students.
 | Copilot | after | 5 | 4 | 2 | 3 |
 
 ## Failure observed
+```
+Copilot : Failed to make a tone as a Biology Teacher
+```
 
 ## Change made
 

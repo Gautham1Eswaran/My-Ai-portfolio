@@ -1,40 +1,22 @@
-# Prompt 01: prompt_structure
+# Prompt 02: Zero-shot vs Few-shot
 
-**Task:** Text simmarization
+**Task:** classification - Query, complaint or feedback
 
-## Weak prompt (before)
+## Zero shot ( before )
 ```
-summarize the text below
+Classify as complaint, query or a feedback
+"my order has not arrived"
+
 ```
 
-## Improved prompt (after)
+## Few shot (after)
 ```
-Summarizer the text below
--maximum 60 words
--Exactly 3 bullet points
--Include technical jargons
--Do not add facts or citations that are not in the text
+Classify as complaint, query or feedback
+"Where is my invoice?" -> query
+"Great service, thanks!" -> feedback
+"Item arrived broken" -> complaint
 
-TONE : Explain in a formal manner
-
-Text : In electrical engineering, a transformer is a passive component that transfers electrical
-energy from one electrical circuit to another circuit, or multiple circuits. A varying current in
-any coil of the transformer produces a varying magnetic flux in the transformer's core,
-which induces a varying electromotive force (EMF) across any other coils wound around the same core.
- Electrical energy can be transferred between separate coils without a metallic (conductive)
-connection between the two circuits. Faraday's law of induction, discovered in 1831,
-describes the induced voltage effect in any coil due to a changing magnetic flux encircled by the
-coil.
-
-Transformers are used to change AC voltage levels, such transformers being termed step-up or
-step-down type to increase or decrease voltage level, respectively. Transformers can also be used to
-provide galvanic isolation between circuits as well as to couple stages of signal-processing
-circuits. Since the invention of the first constant-potential transformer in 1885,
-transformers have become essential for the transmission, distribution, and utilization of
-alternating current electric power.[2] A wide range of transformer designs is encountered in
-electronic and electric power applications. Transformers range in size from RF transformers less
-than a cubic centimeter in volume, to units weighing hundreds of tons used to interconnect the power
-grid.
+user-message-to-classify: "My order has not arrived"
 ```
 
 ## Scores (1 to 5)
@@ -51,7 +33,7 @@ grid.
 
 ## Failure observed
 ```
-Before prompt engineering, the response is attending in previous chats
+Copilot : Failed to make a tone as a Biology Teacher
 ```
 
 ## Change made

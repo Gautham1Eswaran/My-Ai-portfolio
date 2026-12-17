@@ -1,4 +1,4 @@
-# Prompt 01: prompt_structure
+# Prompt 02: prompt_structure
 
 **Task:** Text simmarization
 

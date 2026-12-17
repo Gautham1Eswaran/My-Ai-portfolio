@@ -1,13 +1,36 @@
-## Project Summary Sample (Weather Report & Farm Advisory)
+SYSTEM_PROMPT = """You are an agricultural weather advisor.
+STRICT RULES:
+1. Refer ONLY to the exact dates and weather values provided in the user data.
+2. NEVER predict, forecast, or speculate about future weather outside the provided dates.
+3. NEVER mention specific chemical, pesticide, or brand names in spraying advice. Use general terms like 'crop protection sprays' or 'foliar applications'.
+4. Keep advice practical, clear, and concise."""
 
-## Prompt Used
+def build_weekly_summary_prompt(location: str, start_date: str, end_date: str, weekly_stats_csv: str) -> str:
+    return f"""Write a concise weekly weather summary for {location} covering {start_date} to {end_date}.
+Use ONLY the Pandas-computed weekly statistics below. Highlight any heavy rain (>64.5 mm) or extreme heat (>40°C) days.
+Do not predict future weather.
 
-Summarize the AI-49 Weather Report & Farm Advisory web application in under 120 words for a technical portfolio. Highlight the core problem, the tech stack (Python, Streamlit, Pandas, and the Groq API), and the key user benefit using clear bullet points.
+Weekly Stats:
+{weekly_stats_csv}"""
 
-## Final Summary Output
+def build_advisory_prompt(location: str, daily_records_csv: str) -> str:
+    return f"""Generate day-wise farm advisories for {location} using ONLY the daily weather readings below.
+For EACH date in the data, provide short, actionable advice for:
+- irrigation
+- spraying (NO specific chemical names)
+- outdoor_work
 
-**Weather Report & Farm Advisory (AI-49)** is an interactive web application that helps farmers turn raw weather data into actionable, date-grounded agricultural decisions. Built with **Python** and **Streamlit**, it replaces manual interpretation of forecasts with tailored, plain-language guidance.
+Return ONLY a valid JSON array of objects with exact keys:
+"date", "irrigation", "spraying", "outdoor_work"
 
-- **Data Processing:** Uses **Pandas** to analyze and structure weather metrics (temperature, rainfall, humidity) by date.
-- **AI Advisory:** Integrates the **Groq API** with structured prompts to generate practical recommendations on irrigation, crop protection, and field scheduling.
-- **Impact:** Reduces guesswork and speeds up day-to-day farm planning through a lightweight, easy-to-use browser interface.
+Do NOT add any extra dates or markdown text outside the JSON array.
+
+Daily Weather Data:
+{daily_records_csv}"""
+
+def build_translation_prompt(advisory_text: str, target_language: str) -> str:
+    return f"""Translate the following farm weather advisory accurately into {target_language}.
+Keep all dates and numbers unchanged. Do not add any new predictions or chemical names.
+
+Text to translate:
+{advisory_text}"""

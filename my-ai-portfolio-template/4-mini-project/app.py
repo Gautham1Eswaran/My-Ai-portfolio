@@ -14,7 +14,7 @@ APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-weather_prompts = importlib.import_module("prompts.weather_prompts")
+weather_prompts = importlib.import_module("prompt")
 SYSTEM_PROMPT = weather_prompts.SYSTEM_PROMPT
 build_advisory_prompt = weather_prompts.build_advisory_prompt
 build_translation_prompt = weather_prompts.build_translation_prompt

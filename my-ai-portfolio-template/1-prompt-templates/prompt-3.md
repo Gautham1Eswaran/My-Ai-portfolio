@@ -1,4 +1,4 @@
-# Prompt 02: Zero-shot vs Few-shot
+# Prompt 03: Zero-shot vs Few-shot
 
 **Task:** classification - Query, complaint or feedback
 

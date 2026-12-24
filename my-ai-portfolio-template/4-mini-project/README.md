@@ -56,6 +56,9 @@
 | **5. Reflection** | `5-reflection.md` | Key learnings, challenges, and responsible AI takeaways |## Problem Statement
 Farmers and outdoor workers often struggle to turn raw daily weather logs into actionable field decisions. This project builds a local **Weather Report & Farm Advisory** web app using **Streamlit**, **Pandas**, and the **Groq API** (`openai/gpt-oss-20b`). Users upload historical weather data (`weather_daily.csv`), filter by location and date range, view Pandas-computed weekly summaries and flagged extreme-weather charts (heavy rain > 64.5 mm, heat > 40°C), and generate date-grounded day-wise advisories for irrigation, spraying, and outdoor work—without predicting future weather or naming specific chemicals.
 
+## Live Demo
+https://my-ai-portfolio-zvgpdsecxnwyugoksqemjn.streamlit.app/
+
 ## Test Results
 * **Total Tests Run:** 10 (see `test-log.md` for full table)
 * **Passed:** 9 / 10 (initial run) → **10 / 10 (after re-test)**

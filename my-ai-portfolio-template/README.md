@@ -45,3 +45,6 @@
 | 4 | [3-productivity](3-productivity/) | Summary, email, slide outline |
 | 5 | [4-mini-project](4-mini-project/) | Team project and my role |
 | 5 | [5-reflection.md](5-reflection.md) | What AI did well, where it failed |
+
+## Live Demo
+https://my-ai-portfolio-zvgpdsecxnwyugoksqemjn.streamlit.app/
